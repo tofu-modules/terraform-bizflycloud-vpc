@@ -1,30 +1,20 @@
 # BizflyCloud VPC module
 
-## Submodules
+This module help create a VPC Network on BizflyCloud 
 
-## Development
+## Usage
 
-1. Install `terrform`, `tflint`, `terraform-docs` and `make`
-2. Using make
+```hcl
+module "a_bucket" {
+  source  = "tofu-modules/vpc/bizflycloud"
+  version = "~>0.1.0"
 
+  name        = "name-of-a-vpc"
+  description = "The VPC network for something"
+  cidr        = "10.10.0.0/24
+  create_igw  = true
+}
 ```
-make help
-```
-
-## Contributing
-
-All code contributions must go through a pull request and approved by a core developer before being merged. 
-This is to ensure proper review of all the code.
-
-Fork the project, create a feature branch, and send a pull request.
-
-If you would like to help take a look at the [list of issues](https://github.com/tofu-modules/terraform-bizflycloud-vpc/issues).
-
-## License
-
-This project is released under the MIT License.   
-Copyright © 2026 [Oanh Nguyen](https://github.com/oanhnn)   
-Please see [License File](https://github.com/tofu-modules/terraform-bizflycloud-vpc/blob/main/LICENSE) for more information.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -71,3 +61,27 @@ No modules.
 | <a name="output_vpc_id"></a> [vpc\_id](#output\_vpc\_id) | The ID of VPC Network. |
 | <a name="output_vpc_name"></a> [vpc\_name](#output\_vpc\_name) | The name of VPC Network. |
 <!-- END_TF_DOCS -->
+
+## Development
+
+1. Install `terrform`, `tflint`, `terraform-docs` and `make`
+2. Using make
+
+```
+make help
+```
+
+## Contributing
+
+All code contributions must go through a pull request and approved by a core developer before being merged. 
+This is to ensure proper review of all the code.
+
+Fork the project, create a feature branch, and send a pull request.
+
+If you would like to help take a look at the [list of issues](https://github.com/tofu-modules/terraform-bizflycloud-vpc/issues).
+
+## License
+
+This project is released under the MIT License.   
+Copyright © 2026 [Oanh Nguyen](https://github.com/oanhnn)   
+Please see [License File](https://github.com/tofu-modules/terraform-bizflycloud-vpc/blob/main/LICENSE) for more information.
